@@ -62,6 +62,9 @@ class Profile < ApplicationRecord
   has_many :medialinks
   has_many :feature_profiles
   has_many :features, through: :feature_profiles, dependent: :destroy
+  MAX_IMAGE_SIZE_MB = 2
+  IMAGE_CONTENT_TYPES = %w(image/png image/jpg image/jpeg image/gif).freeze
+
   has_one_attached :image
   has_and_belongs_to_many :services
 
@@ -247,15 +250,37 @@ class Profile < ApplicationRecord
     end
   end
 
+  # true if the image currently assigned is the one stored in the database,
+  # false if there is none or a new upload has not been saved yet
+  def stored_image?
+    image.attached? && image.attachment.persisted?
+  end
+
+  def image_errors?
+    errors.added?(:base, :file_size_too_big, max_size: MAX_IMAGE_SIZE_MB) ||
+      errors.added?(:base, :file_size_empty) ||
+      errors.added?(:base, :content_type_invalid)
+  end
+
+  # after a failed save, forget the rejected upload so the stored image is shown again
+  def discard_unsaved_image
+    attachment_changes.delete('image')
+    reload_image_attachment if persisted?
+  end
+
+  private
+
+  # only check new uploads, so an image stored before these rules existed
+  # does not block saving the rest of the profile
   def image_format_size
-    if image.attached?
-      if image.blob.byte_size > 2.megabyte
-        errors.add(:base, :file_size_too_big)
-      elsif image.blob.byte_size < 1.byte
-        errors.add(:base, :file_size_empty)
-      elsif !image.content_type.in?(%w(image/png image/jpg image/jpeg image/gif))
-        errors.add(:base, :content_type_invalid)
-      end
+    return unless image.attached? && image.attachment.new_record?
+
+    if image.blob.byte_size > MAX_IMAGE_SIZE_MB.megabytes
+      errors.add(:base, :file_size_too_big, max_size: MAX_IMAGE_SIZE_MB)
+    elsif image.blob.byte_size < 1.byte
+      errors.add(:base, :file_size_empty)
+    elsif !image.content_type.in?(IMAGE_CONTENT_TYPES)
+      errors.add(:base, :content_type_invalid)
     end
   end
 end

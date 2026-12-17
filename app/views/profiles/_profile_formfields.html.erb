@@ -1,15 +1,20 @@
 <div class="row">
   <div class="col-sm-12 col-md-6">
     <h5 class="pb-3 fw-bold"> <%= t(:picture, scope: 'profiles.form').html_safe %></h5>
-    <% if @profile.image.attached? && @profile.validate(:image_format_size) %>
+    <% if @profile.stored_image? %>
       <p><%= image_tag(@profile.image, class: "img-thumbnail") %></p>
-      <%= link_to t(:delete_image, scope: 'profiles.form').html_safe, image_path(@profile.image.id), :method => :delete, data: { confirm: 'Are you sure?' } %>
-    <% else %>
-      <p><%= f.file_field :image %></p>
-      <small class="form-text text-muted">
-        <%= t(:image_info, scope: 'profiles.form').html_safe %><br>
-      </small>
+      <p><%= link_to t(:delete_image, scope: 'profiles.form').html_safe, image_path(@profile.image.id), :method => :delete, data: { confirm: 'Are you sure?' } %></p>
+      <p class="mb-1"><%= t(:replace_image, scope: 'profiles.form') %></p>
     <% end %>
+    <p><%= f.file_field :image, accept: Profile::IMAGE_CONTENT_TYPES.join(','), class: "form-control#{' is-invalid' if @profile.image_errors?}" %></p>
+    <% if @profile.image_errors? %>
+      <div class="alert alert-warning" role="alert">
+        <%= t(@profile.stored_image? ? :image_not_saved_kept_old : :image_not_saved, scope: 'profiles.form') %>
+      </div>
+    <% end %>
+    <small class="form-text text-muted">
+      <%= t(:image_info, scope: 'profiles.form', max_size: Profile::MAX_IMAGE_SIZE_MB).html_safe %><br>
+    </small>
     <p>
       <%= f.input :copyright, label: t(:copyright, scope: 'profiles.form'),
       label_html: { class: "mb-2", id: "copyright" }, input_html: { class: "form-control" } %>

@@ -33,10 +33,13 @@ de:
       country: "Land:"
       delete_image: "<i class='fa fa-trash pe-2'></i>Lösche mein Foto"
       firstname: "Vorname:"
-      image_info: "Bitte lade ein aktuelles Profilfoto hoch. Wir zeigen Fotos in Graustufen an. Erlaubte Formate: JPG oder PNG. <b>Maximale Dateigröße: 1 MB. </b> Bitte lade nur Bilder hoch, an denen du die notwendigen Rechte besitzt."
+      image_info: "Bitte lade ein aktuelles Profilfoto hoch. Wir zeigen Fotos in Graustufen an. Erlaubte Formate: JPG, PNG oder GIF. <b>Maximale Dateigröße: %{max_size} MB.</b> Bitte lade nur Bilder hoch, an denen du die notwendigen Rechte besitzt."
+      image_not_saved: "Dein Foto wurde nicht gespeichert. Bitte wähle oben eine andere Datei aus und speichere das Formular erneut."
+      image_not_saved_kept_old: "Dein neues Foto wurde nicht gespeichert, Dein bisheriges Foto bleibt erhalten. Um es erneut zu versuchen, wähle oben eine andere Datei aus und speichere das Formular erneut."
       instagram: "Instagram-Profil:"
       Interview: "Interviews"
       languages: "In diesen Sprachen kann ich Vorträge halten"
+      replace_image: "Oder lade ein neues Foto hoch, um es zu ersetzen:"
       lastname: "Nachname:"
       linkedin: "LinkedIn-Profil:"
       main_topic: "Kurzbeschreibung meines Schwerpunkts:
@@ -148,8 +151,6 @@ de:
       within: " in der Kategorie: "
     new:
       new_profile: "Neues Profil"
-  error_messages:
-    picture_too_big: " ist zu groß. Bitte nicht größer als 1 MB"
   category:
     all_speakerinnen: "<b>alle</b> Speakerinnen"
     choose_all_button: "Wähle alle Themen aus %{category_name}"

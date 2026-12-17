@@ -41,6 +41,7 @@ class ProfilesController < ApplicationController
     if @profile.update(profile_params)
       redirect_to @profile, notice: I18n.t('flash.profiles.saved')
     else
+      @profile.discard_unsaved_image
       render action: 'edit'
     end
   end
