@@ -320,4 +320,30 @@ end
       expect(Profile.typeahead('social media')).to eq ['social media']
     end
   end
+
+  describe 'image validation' do
+    let(:big_image) { StringIO.new('x' * (Profile::MAX_IMAGE_SIZE_MB.megabytes + 1)) }
+
+    it 'rejects new uploads bigger than the maximum size' do
+      profile.image.attach(io: big_image, filename: 'big.png', content_type: 'image/png')
+      expect(profile).not_to be_valid
+      expect(profile.errors.full_messages).to include(
+        I18n.t('errors.messages.file_size_too_big', max_size: Profile::MAX_IMAGE_SIZE_MB)
+      )
+    end
+
+    it 'does not block saving the profile when an already stored image is too big' do
+      profile.image.attach(io: StringIO.new('x'), filename: 'small.png', content_type: 'image/png')
+      profile.image.blob.update_column(:byte_size, Profile::MAX_IMAGE_SIZE_MB.megabytes + 1)
+      expect(profile.reload.update(firstname: 'Grace')).to be(true)
+    end
+
+    it 'keeps the stored image after discarding a rejected upload' do
+      profile.image.attach(io: File.open(Rails.root.join('spec/dummy.png')), filename: 'dummy.png', content_type: 'image/png')
+      profile.update(image: Rack::Test::UploadedFile.new(big_image, 'image/png', original_filename: 'big.png'))
+      profile.discard_unsaved_image
+      expect(profile.image.filename.to_s).to eq('dummy.png')
+      expect(profile.stored_image?).to be(true)
+    end
+  end
 end

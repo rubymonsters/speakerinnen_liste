@@ -33,10 +33,13 @@ en:
       country: "Country:"
       delete_image: "<i class='fa fa-trash pe-2'></i>Delete my photo"
       firstname: "First Name:"
-      image_info: "Please upload a recent profile photo. Photos are displayed in grayscale. Supported formats: JPG and PNG. <b>Maximum file size: 1 MB.</b> Please only upload images for which you have the necessary rights."
+      image_info: "Please upload a recent profile photo. Photos are displayed in grayscale. Supported formats: JPG, PNG and GIF. <b>Maximum file size: %{max_size} MB.</b> Please only upload images for which you have the necessary rights."
+      image_not_saved: "Your photo was not saved. Please choose a different file above and save the form again."
+      image_not_saved_kept_old: "Your new photo was not saved, so your current photo stays as it is. To try again, choose a different file above and save the form again."
       instagram: "Instagram Profile:"
       Interview: "Interviews"
       languages: "Languages I can present in:"
+      replace_image: "Or upload a new photo to replace it:"
       lastname: "Last Name:"
       linkedin: "LinkedIn Profile:"
       main_topic: "Primary Topic:
@@ -148,8 +151,6 @@ en:
       within: " whithin the category: "
     new:
       new_profile: "New profile"
-  error_messages:
-    picture_too_big: " is too big. You cannot upload a file greater than 1MB."
   category:
     choose_all_button: "Choose all topics from %{category_name}"
     choose_button: "Speakers with these topics"
